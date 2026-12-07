@@ -1,0 +1,133 @@
+league,team,team_name,metro
+NFL,ARI,Arizona Cardinals,Phoenix
+NFL,ATL,Atlanta Falcons,Atlanta
+NFL,BAL,Baltimore Ravens,Baltimore
+NFL,BUF,Buffalo Bills,Buffalo
+NFL,CAR,Carolina Panthers,Charlotte
+NFL,CHI,Chicago Bears,Chicago
+NFL,CIN,Cincinnati Bengals,Cincinnati
+NFL,CLE,Cleveland Browns,Cleveland
+NFL,DAL,Dallas Cowboys,Dallas-Fort Worth
+NFL,DEN,Denver Broncos,Denver
+NFL,DET,Detroit Lions,Detroit
+NFL,GB,Green Bay Packers,Green Bay
+NFL,HOU,Houston Texans,Houston
+NFL,IND,Indianapolis Colts,Indianapolis
+NFL,JAX,Jacksonville Jaguars,Jacksonville
+NFL,KC,Kansas City Chiefs,Kansas City
+NFL,LA,Los Angeles Rams,Los Angeles
+NFL,LAC,Los Angeles Chargers,Los Angeles
+NFL,LV,Las Vegas Raiders,Las Vegas
+NFL,MIA,Miami Dolphins,Miami
+NFL,MIN,Minnesota Vikings,Minneapolis-St. Paul
+NFL,NE,New England Patriots,Boston
+NFL,NO,New Orleans Saints,New Orleans
+NFL,NYG,New York Giants,New York
+NFL,NYJ,New York Jets,New York
+NFL,OAK,Oakland Raiders,San Francisco Bay Area
+NFL,PHI,Philadelphia Eagles,Philadelphia
+NFL,PIT,Pittsburgh Steelers,Pittsburgh
+NFL,SD,San Diego Chargers,San Diego
+NFL,SEA,Seattle Seahawks,Seattle
+NFL,SF,San Francisco 49ers,San Francisco Bay Area
+NFL,STL,St. Louis Rams,St. Louis
+NFL,TB,Tampa Bay Buccaneers,Tampa
+NFL,TEN,Tennessee Titans,Nashville
+NFL,WAS,Washington Commanders,Washington DC
+MLB,ANA,Los Angeles Angels,Los Angeles
+MLB,ARI,Arizona Diamondbacks,Phoenix
+MLB,ATL,Atlanta Braves,Atlanta
+MLB,BAL,Baltimore Orioles,Baltimore
+MLB,BOS,Boston Red Sox,Boston
+MLB,CHA,Chicago White Sox,Chicago
+MLB,CHN,Chicago Cubs,Chicago
+MLB,CIN,Cincinnati Reds,Cincinnati
+MLB,CLE,Cleveland Guardians,Cleveland
+MLB,COL,Colorado Rockies,Denver
+MLB,DET,Detroit Tigers,Detroit
+MLB,FLO,Florida Marlins,Miami
+MLB,HOU,Houston Astros,Houston
+MLB,KCA,Kansas City Royals,Kansas City
+MLB,LAN,Los Angeles Dodgers,Los Angeles
+MLB,MIA,Miami Marlins,Miami
+MLB,MIL,Milwaukee Brewers,Milwaukee
+MLB,MIN,Minnesota Twins,Minneapolis-St. Paul
+MLB,NYA,New York Yankees,New York
+MLB,NYN,New York Mets,New York
+MLB,OAK,Oakland Athletics,San Francisco Bay Area
+MLB,PHI,Philadelphia Phillies,Philadelphia
+MLB,PIT,Pittsburgh Pirates,Pittsburgh
+MLB,SDN,San Diego Padres,San Diego
+MLB,SEA,Seattle Mariners,Seattle
+MLB,SFN,San Francisco Giants,San Francisco Bay Area
+MLB,SLN,St. Louis Cardinals,St. Louis
+MLB,TBA,Tampa Bay Rays,Tampa
+MLB,TEX,Texas Rangers,Dallas-Fort Worth
+MLB,TOR,Toronto Blue Jays,Canada (dropped)
+MLB,WAS,Washington Nationals,Washington DC
+NBA,ATL,Atlanta Hawks,Atlanta
+NBA,BOS,Boston Celtics,Boston
+NBA,BRK,Brooklyn Nets,New York
+NBA,CHA,Charlotte Bobcats,Charlotte
+NBA,CHH,Charlotte Hornets (original),Charlotte
+NBA,CHI,Chicago Bulls,Chicago
+NBA,CLE,Cleveland Cavaliers,Cleveland
+NBA,DAL,Dallas Mavericks,Dallas-Fort Worth
+NBA,DEN,Denver Nuggets,Denver
+NBA,DET,Detroit Pistons,Detroit
+NBA,GSW,Golden State Warriors,San Francisco Bay Area
+NBA,HOU,Houston Rockets,Houston
+NBA,IND,Indiana Pacers,Indianapolis
+NBA,LAC,Los Angeles Clippers,Los Angeles
+NBA,LAL,Los Angeles Lakers,Los Angeles
+NBA,MEM,Memphis Grizzlies,Memphis
+NBA,MIA,Miami Heat,Miami
+NBA,MIL,Milwaukee Bucks,Milwaukee
+NBA,MIN,Minnesota Timberwolves,Minneapolis-St. Paul
+NBA,NJN,New Jersey Nets,New York
+NBA,NOH,New Orleans Hornets,New Orleans
+NBA,NOP,New Orleans Pelicans,New Orleans
+NBA,NYK,New York Knicks,New York
+NBA,OKC,Oklahoma City Thunder,Oklahoma City
+NBA,ORL,Orlando Magic,Orlando
+NBA,PHI,Philadelphia 76ers,Philadelphia
+NBA,PHO,Phoenix Suns,Phoenix
+NBA,POR,Portland Trail Blazers,Portland
+NBA,SAC,Sacramento Kings,Sacramento
+NBA,SAS,San Antonio Spurs,San Antonio
+NBA,SEA,Seattle SuperSonics,Seattle
+NBA,TOR,Toronto Raptors,Canada (dropped)
+NBA,UTA,Utah Jazz,Salt Lake City
+NBA,WAS,Washington Wizards,Washington DC
+NHL,ANA,Anaheim Ducks,Los Angeles
+NHL,MDA,Mighty Ducks of Anaheim,Los Angeles
+NHL,ATL,Atlanta Thrashers,Atlanta
+NHL,BOS,Boston Bruins,Boston
+NHL,BUF,Buffalo Sabres,Buffalo
+NHL,CAR,Carolina Hurricanes,Raleigh
+NHL,CBJ,Columbus Blue Jackets,Columbus
+NHL,CHI,Chicago Blackhawks,Chicago
+NHL,COL,Colorado Avalanche,Denver
+NHL,DAL,Dallas Stars,Dallas-Fort Worth
+NHL,DET,Detroit Red Wings,Detroit
+NHL,FLA,Florida Panthers,Miami
+NHL,LAK,Los Angeles Kings,Los Angeles
+NHL,MIN,Minnesota Wild,Minneapolis-St. Paul
+NHL,NJD,New Jersey Devils,New York
+NHL,NSH,Nashville Predators,Nashville
+NHL,NYI,New York Islanders,New York
+NHL,NYR,New York Rangers,New York
+NHL,PHI,Philadelphia Flyers,Philadelphia
+NHL,PHX,Phoenix Coyotes,Phoenix
+NHL,PIT,Pittsburgh Penguins,Pittsburgh
+NHL,SJS,San Jose Sharks,San Francisco Bay Area
+NHL,STL,St. Louis Blues,St. Louis
+NHL,TBL,Tampa Bay Lightning,Tampa
+NHL,WSH,Washington Capitals,Washington DC
+NHL,CGY,Calgary Flames,Canada (dropped)
+NHL,EDM,Edmonton Oilers,Canada (dropped)
+NHL,MTL,Montreal Canadiens,Canada (dropped)
+NHL,OTT,Ottawa Senators,Canada (dropped)
+NHL,TOR,Toronto Maple Leafs,Canada (dropped)
+NHL,VAN,Vancouver Canucks,Canada (dropped)
+NHL,WPG,Winnipeg Jets,Canada (dropped)

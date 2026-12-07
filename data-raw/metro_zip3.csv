@@ -1,0 +1,63 @@
+metro,zip3_from,zip3_to,note
+Atlanta,300,303,Atlanta core and suburbs
+Atlanta,311,311,Atlanta
+Baltimore,210,212,Baltimore
+Baltimore,214,214,Annapolis
+Boston,017,024,Eastern Massachusetts incl. Foxborough
+Boston,030,031,Southern New Hampshire (Nashua/Manchester)
+Buffalo,140,142,Buffalo
+Charlotte,280,282,Charlotte
+Charlotte,297,297,Rock Hill SC
+Chicago,600,608,Chicago and suburbs
+Cincinnati,450,452,Cincinnati
+Cincinnati,410,410,Northern Kentucky
+Cleveland,440,441,Cleveland
+Columbus,430,432,Columbus
+Dallas-Fort Worth,750,753,Dallas
+Dallas-Fort Worth,760,761,Fort Worth and Arlington
+Denver,800,803,Denver and Boulder
+Detroit,480,483,Detroit
+Green Bay,541,543,Green Bay
+Houston,770,775,Houston
+Indianapolis,460,462,Indianapolis
+Jacksonville,320,322,Jacksonville
+Kansas City,640,641,Kansas City MO
+Kansas City,660,662,Kansas City KS side
+Las Vegas,889,891,Las Vegas
+Los Angeles,900,918,Los Angeles County
+Los Angeles,926,928,Orange County
+Memphis,380,381,Memphis
+Miami,330,334,Miami / Fort Lauderdale / West Palm
+Milwaukee,530,532,Milwaukee
+Minneapolis-St. Paul,550,551,St. Paul
+Minneapolis-St. Paul,553,555,Minneapolis
+Nashville,370,372,Nashville
+New Orleans,700,701,New Orleans
+New York,100,119,NYC Long Island Westchester
+New York,070,079,Northern New Jersey
+New York,088,089,Central New Jersey
+New York,068,069,Fairfield County CT (Stamford/Greenwich)
+Oklahoma City,730,731,Oklahoma City
+Orlando,327,329,Orlando
+Philadelphia,190,196,Philadelphia
+Philadelphia,080,081,South Jersey
+Philadelphia,197,198,Wilmington DE
+Phoenix,850,853,Phoenix
+Pittsburgh,150,152,Pittsburgh
+Portland,970,972,Portland OR
+Portland,986,986,Vancouver WA
+Raleigh,275,277,Raleigh-Durham
+Sacramento,956,958,Sacramento
+Salt Lake City,840,841,Salt Lake City
+San Antonio,780,782,San Antonio
+San Diego,919,921,San Diego
+San Francisco Bay Area,940,951,SF Oakland San Jose / Silicon Valley
+Seattle,980,981,Seattle
+Seattle,983,984,Tacoma
+St. Louis,630,631,St. Louis MO
+St. Louis,620,620,Illinois side
+Tampa,335,337,Tampa / St. Petersburg
+Tampa,346,346,Tampa suburbs
+Washington DC,200,205,District of Columbia
+Washington DC,206,209,Maryland suburbs
+Washington DC,220,223,Northern Virginia

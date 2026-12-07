@@ -1,0 +1,16 @@
+# Raw WRDS data: licensed, never upload or share it
+data-raw/wrds_cache/
+# Downloaded raw game files (re-created by data-raw/01_build_games.R)
+data-raw/games_raw/
+# Secrets (WRDS login, shinyapps.io token)
+.Renviron
+# R / RStudio clutter
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+rsconnect/
+renv/library/
+renv/staging/
+writeup/*.docx
+writeup/*.pdf

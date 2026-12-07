@@ -1,0 +1,8 @@
+# Copy this file to a new file named .Renviron (same folder), fill in your
+# values, then restart R. .Renviron is in .gitignore so it never gets uploaded.
+WRDS_USER=your_wrds_username
+# WRDS_PASS is optional. If you leave it out you get a password pop-up.
+# shinyapps.io: Account > Tokens > Show > copy the three values
+SHINYAPPS_NAME=your_shinyapps_account_name
+SHINYAPPS_TOKEN=paste_token_here
+SHINYAPPS_SECRET=paste_secret_here
