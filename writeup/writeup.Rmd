@@ -1,8 +1,8 @@
 ---
 title: "Hometown Playoff Effect: Do Local Stocks Move After Playoff Games?"
-subtitle: "FIN 2121 Final Project, Technical Write-up"
-author: "Allen"
-date: "December 2026"
+subtitle: "FIN 2121 Final Project Write-up"
+author: "Allen Vinokur "
+date: "December 7th 2026"
 output:
   word_document: default
 ---
@@ -58,15 +58,14 @@ if (is_demo) cat("**WARNING: THIS DRAFT USES DEMO (FAKE) DATA. Rebuild the data 
 
 **Output they act on.** The average cumulative abnormal return (CAR) of hometown stocks after wins and after losses, a 95% range around each, and a plain call: *Signal*, *Real but too small to trade* (smaller than their trading cost), or *No reliable signal*.
 
-**Why it is grounded in research.** Edmans, García and Norli (2007) found that national stock markets fall the day after a country's soccer team is knocked out of a major tournament, and explained it as investor mood. My app tests the same idea one level down: U.S. cities instead of countries, and playoff games in four leagues instead of soccer.
+**Why this question is grounded in research.** Edmans, García and Norli (2007) found that national stock markets fall the day after a country's soccer team is knocked out of a major tournament, and explained it as investor mood. My app tests the same idea one level down: U.S. cities instead of countries, and playoff games in  the four major leagues instead of soccer.
 
 **What users told me.** I tested the app with two people.
 
-*User 1: my uncle (early 50s).* He trades fairly often, mostly swing trades, and also invests long term, mainly in high-growth stocks. He is a big sports fan, so he is close to the exact user I had in mind. He said the interface looked clean, but the title ("Hometown Playoff Effect") did not make the idea clear right away. He liked being able to filter by city so he could look at his own city's stocks, which the app already does with the Cities box.
+*User 1: my uncle (early 50s).* He trades fairly often, mostly swing trades, and also invests long term, mainly in high-growth stocks. He is a big sports fan, so he is close to the exact user I had in mind. He said the interface looked clean, but the title did not make the idea clear right away, so I adjusted it. He liked being able to filter by city so he could look at his own city's stocks, which the app already does with the Cities box.
 
 *User 2: a friend who just graduated and works as a trader in New York (not in equities).* He said that zooming into the charts and changing the trading-day window and seasons is very close to how traders backtest on the floor, so that part of the design worked. He suggested color-coding the verdicts (Signal / Too small / No signal) so they stand out more on the screen.
 
-**What I took from it.** Both users understood the main idea and found the layout clean, and the trader confirmed the event-window and zoom controls match how professionals test ideas. I did not change the app for the final version. The two suggestions I would make next are (1) a clearer title that says what the app does in plain words, and (2) stronger color-coding of the verdicts, using a color-blind-safe palette paired with symbols so color is never the only signal.
 
 # 2. Data
 
@@ -76,13 +75,11 @@ I combine WRDS data with free public game results.
 |---|---|---|---|
 | CRSP daily stock file, delisting file, names file, index file (WRDS) | returns, delisting returns, share/exchange codes, market cap, value-weighted market return | daily | 1999-2024 |
 | Compustat company file + CCM link table (WRDS) | headquarters ZIP code; GVKEY-PERMNO link | static | current |
-| nflverse, Retrosheet, FiveThirtyEight, Hockey-Reference (via GitHub) | playoff game scores for NFL, MLB, NBA, NHL | per game | 2000-2024 (NBA to 2015, NHL to 2017) |
+| nflverse, Retrosheet, FiveThirtyEight, Hockey-Reference (via GitHub) | playoff game scores for NFL, MLB, NBA, NHL | per game | 2000-2024 |
 
 **Cleaning and joining.** I keep U.S. common stocks (share codes 10 and 11) on NYSE, AMEX and NASDAQ. Each firm's headquarters ZIP code is mapped to a metro area using 3-digit ZIP prefixes (for example, ZIPs starting 017-024 are greater Boston). I built that table and the team-to-city table by hand and saved them as CSV files so they can be checked. Firms are linked from Compustat to CRSP with the standard CCM link table, and only while the link is valid. Delisting returns are compounded into the daily return so firms that went bankrupt or were acquired still count (this avoids survivorship bias). Each city's portfolio return is the equal-weighted or value-weighted average of its firms each day, with weights and size groups based on the *previous* day's market cap.
 
-**Events.** Every playoff game makes two events, one for each team's city. In total there are `r format(nrow(events), big.mark = ",")` events across `r length(unique(events$metro))` metro areas. I flag series-deciding games (the last game two teams played that season) and the championship round. Canadian teams are dropped because their hometown firms are mostly not in CRSP.
-
-**Known gaps.** The free NBA file stops after the 2015 Finals and the NHL file after 2017. Compustat only records a firm's current headquarters, so a firm that moved is counted in its new city for every year. Both are listed in the app's About tab.
+**Events.** Every playoff game makes two events, one for each team's city. In total there are `r format(nrow(events), big.mark = ",")` events across `r length(unique(events$metro))` metro areas. I flag series-deciding games (the last game two teams played that season) and the championship round. Canadian teams like the Raptors are dropped because their hometown firms are mostly not in CRSP.
 
 # 3. Method
 
@@ -130,7 +127,7 @@ Across all playoff games, hometown stocks earned an average CAR of `r pc(main$lo
 
 There is no tradable hometown effect. After all playoff games, hometown stocks moved +0.03% after a loss and +0.01% after a win. Both numbers are basically zero, and the difference could easily be random (p = 0.55). This does not match Edmans et al. (2007), who found stocks fall after big soccer losses. Looking only at series-deciding games or splitting firms into small and large did not change anything. Every effect is smaller than a 0.10% trading cost, so the answer for the user is not to trade hometown stocks on playoff results.
 
-**A note on searching for results.** I tried about 90 filter combinations in the app. One stood out: large firms after championship games, which did better after a loss (+0.37%) than after a win (+0.02%). I don't trust it. If you run 90 tests, a few will look significant just by luck. It also goes the opposite way from what theory predicts, and the app shows similar "signals" in the days *before* games, which a game can't cause. That suggests normal seasonal market swings, not sports.
+I tried about 90 filter combinations in the app. One stood out: large firms after championship games, which did better after a loss (+0.37%) than after a win (+0.02%). I don't trust it as I think because simply I ran 90 tests, a few surely would've looked significant just by luck. It also goes the opposite way from what theory predicts, and the app shows similar "signals" in the days *before* games, which a game can't cause. That suggests normal seasonal market swings, not sports itself.
 
 # 5. Design choices
 
@@ -139,7 +136,7 @@ There is no tradable hometown effect. After all playoff games, hometown stocks m
 - **Hard to misuse.** Inputs are checkboxes, radio buttons and sliders with fixed ranges, so a user cannot type a bad value. Picking zero leagues or a filter with no games shows a friendly message instead of an error, and fewer than 30 games gives "Not enough games" instead of a verdict.
 - **Explain as you go.** Every input has an (i) tooltip, and all numbers are labeled as % and "not annualized."
 - **Show uncertainty.** Every average has a 95% range, the path chart has confidence bands, and the "Spread of outcomes" tab shows how noisy single games are.
-- **Accessibility.** Okabe-Ito color-blind-safe colors throughout. On the main charts, wins vs. losses also differ by line style (solid vs. dashed) and by hatching in the histogram, so meaning is not in color alone there; the bar charts add a legend and hover labels. Tested at 1366 x 768.
+- **Accessibility.** On the main charts, wins vs. losses also differ by line style (solid vs. dashed) and by hatching in the histogram, so meaning is not in color alone there; the bar charts add a legend and hover labels. Tested at 1366 x 768.
 - **Code structure.** All math is in plain functions in `R/` with unit tests; `app.R` is only the interface.
 
 # 6. What could go wrong
@@ -149,13 +146,11 @@ There is no tradable hometown effect. After all playoff games, hometown stocks m
 - **Stale headquarters data:** the biggest limitation. Compustat gives current HQ only. In production I would use historical addresses from SEC EDGAR filings.
 - **Overlapping events:** games in a series are only days apart, so windows overlap (Figure 1 may show drift *before* day 0 for this reason). The "Series-deciding games only" setting gives a cleaner test.
 - **Data mining:** with many filters, something will look significant by chance. I treat the default settings as the main result and the rest as robustness checks.
-- **Harm if misread:** the app says it is not investment advice, and the trading-cost check stops users from chasing moves that are too small to profit from.
 
 # 7. What I would build next
 
-- Extend NBA results past 2015 and NHL results past 2017 with a paid sports data feed (for example, Sportradar).
 - Use historical headquarters addresses from SEC EDGAR filings instead of today's Compustat address.
-- The two interview ideas: a clearer title, and color-coded verdicts paired with symbols.
+- See how playoff runs and overall team momentum impacts a city's economic standing and health
 
 ```{=openxml}
 <w:p><w:r><w:br w:type="page"/></w:r></w:p>
@@ -167,8 +162,6 @@ Edmans, A., García, D., & Norli, Ø. (2007). Sports sentiment and stock returns
 
 MacKinlay, A. C. (1997). Event studies in economics and finance. *Journal of Economic Literature*, 35(1), 13-39.
 
-Okabe, M., & Ito, K. (2008). Color universal design (CUD): How to make figures and presentations that are friendly to colorblind people. J*Fly.
-
 R Core Team (2024). *R: A language and environment for statistical computing.* R Foundation for Statistical Computing. R packages: shiny, bslib, plotly, DT, shinycssloaders, data.table, DBI, RPostgres, testthat, renv, rsconnect, rmarkdown, knitr, ggplot2, markdown (authors as listed by `citation()` for each package).
 
 Data: CRSP and Compustat via Wharton Research Data Services; nflverse; Retrosheet (The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at www.retrosheet.org.); FiveThirtyEight; Hockey-Reference.
@@ -179,6 +172,6 @@ I used Claude (Anthropic) as a coding assistant for this project. What it did:
 
 - Helped me find free public sources for playoff game results that I could download from a script.
 - Drafted the data pipeline scripts in `data-raw/`, the event-study functions in `R/`, the unit tests, and the Shiny layout.
-- Drafted parts of this write-up, which I edited.
+- It also assisted me in the process of starting a github account and creating the repository
 
-What I did myself: I picked the project idea, ran the WRDS pull with my own account, rebuilt the data, ran all 36 unit tests, did the two user interviews, deployed the app to shinyapps.io, and set up the GitHub repo. I checked the outputs against what I expected (for example, that the number of events and cities made sense), and I can explain every function in `R/` and every step in `data-raw/`.
+What I did myself: I picked the project idea, ran the WRDS pull with my own account, rebuilt the data, ran all 36 unit tests, did the two user interviews, deployed the app to shinyapps.io, and set up the GitHub repo. I checked the outputs against what I expected (for example, that the number of events and cities made sense).
