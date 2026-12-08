@@ -40,9 +40,9 @@ docs/                  interview script, setup guides
 2. **Install packages with renv** (one time, about 5 minutes):
    ```r
    install.packages("renv")
-   renv::init()      # pick "explicit"/"1" if asked; it scans the code and installs what it needs
+   renv::restore()   # installs the exact package versions listed in renv.lock
    ```
-   If anything is missing afterwards: `install.packages(c("shiny","bslib","plotly","DT","shinycssloaders","markdown","data.table","DBI","RPostgres","testthat","rsconnect","rmarkdown"))` and then `renv::snapshot()`.
+   If anything is still missing afterwards: `install.packages(c("shiny","bslib","plotly","DT","shinycssloaders","markdown","data.table","DBI","RPostgres","testthat","rsconnect","rmarkdown"))`.
 3. **Set your logins.** Copy `.Renviron.example` to a new file called `.Renviron` in the same folder and put in your WRDS username. Restart R (Session > Restart R).
 4. **Build the data** (run each line, in order):
    ```r
@@ -53,7 +53,7 @@ docs/                  interview script, setup guides
 5. **Run the tests:** `testthat::test_dir("tests/testthat")` (all should pass).
 6. **Run the app:** `shiny::runApp()`.
 
-The folder you got already has **demo data** in `data/` so the app opens right away. It shows an orange **DEMO DATA** banner. That banner goes away after step 4 with real WRDS data. Don't submit with the banner showing.
+The `data/` folder in this repo already holds the derived files built from real WRDS data, so step 6 works right away. Steps 3-4 are only needed to rebuild the data from scratch.
 
 ## Deploying
 
@@ -81,3 +81,7 @@ Retrosheet notice: The information used here was obtained free of charge from an
 ## What gets shipped and what doesn't
 
 WRDS data can't be redistributed. The raw pull lives in `data-raw/wrds_cache/`, which is in `.gitignore` and is never uploaded to GitHub or shinyapps.io. The app only ships `data/*.rds`, which are portfolio-level averages (one number per city per day), not firm-level WRDS data.
+
+## Team roles
+
+Solo project. Allen did everything: the idea, user interviews, WRDS data pull, analysis, app, deployment and write-up. AI assistance is described in the write-up appendix.
