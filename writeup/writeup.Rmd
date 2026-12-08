@@ -46,7 +46,9 @@ fin  <- run_spec(ev_main[ev_main$is_final_round, ], main_ar)
 if (is_demo) cat("**WARNING: THIS DRAFT USES DEMO (FAKE) DATA. Rebuild the data with WRDS and knit again before submitting.**\n\n")
 ```
 
-**Live app:** [paste your shinyapps.io link here]
+**Live app:** https://avinokur.shinyapps.io/hometown-playoff-effect/
+
+**Code:** https://github.com/allenvinokur/hometown-playoff-effect (private repo; raw WRDS data is not included)
 
 # 1. The user and the decision
 
@@ -58,7 +60,13 @@ if (is_demo) cat("**WARNING: THIS DRAFT USES DEMO (FAKE) DATA. Rebuild the data 
 
 **Why it is grounded in research.** Edmans, García and Norli (2007) found that national stock markets fall the day after a country's soccer team is knocked out of a major tournament, and explained it as investor mood. My app tests the same idea one level down: U.S. cities instead of countries, and playoff games in four leagues instead of soccer.
 
-**What users told me.** [EDIT: 3-5 sentences summarizing your two interviews from docs/interview_script.md. Say who they were, what they do today, what confused them, and what you changed because of it.]
+**What users told me.** I tested the app with two people.
+
+*User 1: my uncle (early 50s).* He trades fairly often, mostly swing trades, and also invests long term, mainly in high-growth stocks. He is a big sports fan, so he is close to the exact user I had in mind. He said the interface looked clean, but the title ("Hometown Playoff Effect") did not make the idea clear right away. He liked being able to filter by city so he could look at his own city's stocks, which the app already does with the Cities box.
+
+*User 2: a friend who just graduated and works as a trader in New York (not in equities).* He said that zooming into the charts and changing the trading-day window and seasons is very close to how traders backtest on the floor, so that part of the design worked. He suggested color-coding the verdicts (Signal / Too small / No signal) so they stand out more on the screen.
+
+**What I took from it.** Both users understood the main idea and found the layout clean, and the trader confirmed the event-window and zoom controls match how professionals test ideas. I did not change the app for the final version. The two suggestions I would make next are (1) a clearer title that says what the app does in plain words, and (2) stronger color-coding of the verdicts, using a color-blind-safe palette paired with symbols so color is never the only signal.
 
 # 2. Data
 
@@ -103,7 +111,7 @@ knitr::kable(rbind(row("All playoff games", main), row("Series-deciding only", d
              caption = "Table 1. Average CAR on days 0 to +1, equal-weighted hometown portfolios, market model, mixed-signal days dropped.")
 ```
 
-```{r path-figure, fig.width=6.5, fig.height=3.2, fig.cap="Figure 1. Average cumulative abnormal return around playoff games (all games). Shaded bands are 95% ranges."}
+```{r path-figure, fig.width=6.5, fig.height=2.7, fig.cap="Figure 1. Average cumulative abnormal return around playoff games (all games). Shaded bands are 95% ranges."}
 a <- main_ar[main_ar$event_id %in% main$d$event_id, ]
 a$result <- main$d$result[match(a$event_id, main$d$event_id)]
 p <- caar_path(a, -5, 10, "ar_mm", "result")
@@ -120,7 +128,9 @@ ggplot(p, aes(day, caar * 100, color = group, linetype = group, fill = group)) +
 
 Across all playoff games, hometown stocks earned an average CAR of `r pc(main$loss$mean)` over days 0 to +1 after a loss (95% range `r rng(main$loss)`, `r format(main$loss$n, big.mark=",")` games) and `r pc(main$win$mean)` after a win (`r rng(main$win)`). The win-minus-loss spread is `r pc(main$diff$diff)` with a p-value of `r format.pval(main$diff$p, digits = 2)`.
 
-[EDIT after real data: 3-4 sentences. Is there a signal? Is the loss effect bigger than the win effect, like Edmans et al. found? Does it get stronger for series-deciding games or the finals? Is it bigger than a 0.10% trading cost? Also try Small vs Large stocks in the app and mention what you see. A "no signal" result is still a useful answer for the user: it tells them not to waste trading costs on this.]
+There is no tradable hometown effect. After all playoff games, hometown stocks moved +0.03% after a loss and +0.01% after a win. Both numbers are basically zero, and the difference could easily be random (p = 0.55). This does not match Edmans et al. (2007), who found stocks fall after big soccer losses. Looking only at series-deciding games or splitting firms into small and large did not change anything. Every effect is smaller than a 0.10% trading cost, so the answer for the user is not to trade hometown stocks on playoff results.
+
+**A note on searching for results.** I tried about 90 filter combinations in the app. One stood out: large firms after championship games, which did better after a loss (+0.37%) than after a win (+0.02%). I don't trust it. If you run 90 tests, a few will look significant just by luck. It also goes the opposite way from what theory predicts, and the app shows similar "signals" in the days *before* games, which a game can't cause. That suggests normal seasonal market swings, not sports.
 
 # 5. Design choices
 
@@ -129,7 +139,7 @@ Across all playoff games, hometown stocks earned an average CAR of `r pc(main$lo
 - **Hard to misuse.** Inputs are checkboxes, radio buttons and sliders with fixed ranges, so a user cannot type a bad value. Picking zero leagues or a filter with no games shows a friendly message instead of an error, and fewer than 30 games gives "Not enough games" instead of a verdict.
 - **Explain as you go.** Every input has an (i) tooltip, and all numbers are labeled as % and "not annualized."
 - **Show uncertainty.** Every average has a 95% range, the path chart has confidence bands, and the "Spread of outcomes" tab shows how noisy single games are.
-- **Accessibility.** Okabe-Ito color-blind-safe colors, and wins vs. losses also differ by line style (solid vs. dashed) and by hatching in the histogram, so meaning is never in color alone. Tested at 1366 x 768.
+- **Accessibility.** Okabe-Ito color-blind-safe colors throughout. On the main charts, wins vs. losses also differ by line style (solid vs. dashed) and by hatching in the histogram, so meaning is not in color alone there; the bar charts add a legend and hover labels. Tested at 1366 x 768.
 - **Code structure.** All math is in plain functions in `R/` with unit tests; `app.R` is only the interface.
 
 # 6. What could go wrong
@@ -141,14 +151,34 @@ Across all playoff games, hometown stocks earned an average CAR of `r pc(main$lo
 - **Data mining:** with many filters, something will look significant by chance. I treat the default settings as the main result and the rest as robustness checks.
 - **Harm if misread:** the app says it is not investment advice, and the trading-cost check stops users from chasing moves that are too small to profit from.
 
+# 7. What I would build next
+
+- Extend NBA results past 2015 and NHL results past 2017 with a paid sports data feed (for example, Sportradar).
+- Use historical headquarters addresses from SEC EDGAR filings instead of today's Compustat address.
+- The two interview ideas: a clearer title, and color-coded verdicts paired with symbols.
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
 # References
 
 Edmans, A., García, D., & Norli, Ø. (2007). Sports sentiment and stock returns. *Journal of Finance*, 62(4), 1967-1998.
 
 MacKinlay, A. C. (1997). Event studies in economics and finance. *Journal of Economic Literature*, 35(1), 13-39.
 
+Okabe, M., & Ito, K. (2008). Color universal design (CUD): How to make figures and presentations that are friendly to colorblind people. J*Fly.
+
+R Core Team (2024). *R: A language and environment for statistical computing.* R Foundation for Statistical Computing. R packages: shiny, bslib, plotly, DT, shinycssloaders, data.table, DBI, RPostgres, testthat, renv, rsconnect, rmarkdown, knitr, ggplot2, markdown (authors as listed by `citation()` for each package).
+
 Data: CRSP and Compustat via Wharton Research Data Services; nflverse; Retrosheet (The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at www.retrosheet.org.); FiveThirtyEight; Hockey-Reference.
 
 # Appendix: Use of AI
 
-I used Claude (Anthropic) as a coding assistant. It helped me find free sources for playoff results, draft the data pipeline scripts, the event-study functions, the unit tests and the Shiny layout, and draft parts of this write-up. I chose the project idea, ran the WRDS pull with my own account, checked the outputs, ran the tests, and [EDIT: list what you changed or fixed yourself, e.g. defaults after the interviews, wording, any bugs you found]. I can explain every function in `R/` and every step in `data-raw/`.
+I used Claude (Anthropic) as a coding assistant for this project. What it did:
+
+- Helped me find free public sources for playoff game results that I could download from a script.
+- Drafted the data pipeline scripts in `data-raw/`, the event-study functions in `R/`, the unit tests, and the Shiny layout.
+- Drafted parts of this write-up, which I edited.
+
+What I did myself: I picked the project idea, ran the WRDS pull with my own account, rebuilt the data, ran all 36 unit tests, did the two user interviews, deployed the app to shinyapps.io, and set up the GitHub repo. I checked the outputs against what I expected (for example, that the number of events and cities made sense), and I can explain every function in `R/` and every step in `data-raw/`.
