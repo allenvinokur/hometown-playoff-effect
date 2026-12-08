@@ -76,12 +76,7 @@ See [docs/deploy_and_github.md](docs/deploy_and_github.md) for shinyapps.io and 
 
 Canadian teams are dropped because their hometown firms are mostly not in CRSP.
 
-Retrosheet notice: The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at www.retrosheet.org.
 
 ## What gets shipped and what doesn't
 
 WRDS data can't be redistributed. The raw pull lives in `data-raw/wrds_cache/`, which is in `.gitignore` and is never uploaded to GitHub or shinyapps.io. The app only ships `data/*.rds`, which are portfolio-level averages (one number per city per day), not firm-level WRDS data.
-
-## Team roles
-
-Solo project. Allen did everything: the idea, user interviews, WRDS data pull, analysis, app, deployment and write-up. AI assistance is described in the write-up appendix.
